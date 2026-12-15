@@ -1,0 +1,82 @@
+[
+  {
+    "query": "tenho um servico em Axum + Tokio que esta travando sob carga e dando deadlock quando usamos Arc<Mutex<HashMap>> antes do .await, como refatorar isso de forma idiomatica?",
+    "should_trigger": true
+  },
+  {
+    "query": "how do I migrate this Cargo workspace from edition 2021 to Rust 2024 and fix the new RPIT lifetime capture errors and unsafe extern blocks?",
+    "should_trigger": true
+  },
+  {
+    "query": "quero acelerar um pipeline lento em Python que faz parsing e calculo matematico em loop usando PyO3 e maturin sem travar o GIL",
+    "should_trigger": true
+  },
+  {
+    "query": "my wasm32-unknown-unknown cdylib stopped linking after upgrading to Rust 1.96 with undefined symbol errors from env, how should I fix Cargo.toml and extern blocks?",
+    "should_trigger": true
+  },
+  {
+    "query": "help me design a #![no_std] embedded Rust library with optional alloc and heapless feature flags so cargo check works on thumbv7em-none-eabihf",
+    "should_trigger": true
+  },
+  {
+    "query": "audit this unsafe FFI wrapper for Stacked Borrows / Tree Borrows UB and write a cargo miri test suite plus Box::into_non_null handle management",
+    "should_trigger": true
+  },
+  {
+    "query": "como configurar workspace lints, cargo deny, min-publish-age e CARGO_BUILD_WARNINGS=deny no GitHub Actions sem invalidar o cache do sccache?",
+    "should_trigger": true
+  },
+  {
+    "query": "rewrite this procedural derive macro with syn v2 and quote so errors point at the user's struct field instead of panicking inside the macro",
+    "should_trigger": true
+  },
+  {
+    "query": "build a testable Rust CLI with clap derive that reads either '-' stdin or file paths via BufRead while preserving CRLF/LF line endings and test it with assert_cmd",
+    "should_trigger": true
+  },
+  {
+    "query": "preciso modelar erros de biblioteca com thiserror v2 e Result<T, !> usando DropGuard para rollback transacional em Rust 1.100",
+    "should_trigger": true
+  },
+  {
+    "query": "write a FastAPI endpoint in Python with SQLAlchemy asyncpg and Pydantic v2 validation for user registration",
+    "should_trigger": false
+  },
+  {
+    "query": "debug why my Go goroutine worker pool leaks contexts on SIGTERM and optimize its pprof heap allocations",
+    "should_trigger": false
+  },
+  {
+    "query": "create a React + TypeScript dashboard component using Tailwind CSS and TanStack Query with keyboard navigation",
+    "should_trigger": false
+  },
+  {
+    "query": "optimize this PostgreSQL query plan that is doing a sequential scan on a 50M-row orders table by adding a partial composite index",
+    "should_trigger": false
+  },
+  {
+    "query": "build a Docker Compose stack with Nginx reverse proxy, Let's Encrypt certbot, and Redis sentinel for a Node.js Express app",
+    "should_trigger": false
+  },
+  {
+    "query": "disassemble this Windows PE binary and trace its COM vtable calls in Ghidra/REA to reverse-engineer the licensing check",
+    "should_trigger": false
+  },
+  {
+    "query": "write a C++20 CMake project using std::jthread and std::span to wrap a Vulkan compute shader pipeline",
+    "should_trigger": false
+  },
+  {
+    "query": "help me configure a WordPress block theme theme.json spacing preset and register a custom REST endpoint in PHP",
+    "should_trigger": false
+  },
+  {
+    "query": "run a k6 load test script against our staging Kubernetes ingress and summarize the p99 latency histograms",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how Java virtual threads in JDK 21 interact with synchronized blocks and carrier thread pinning",
+    "should_trigger": false
+  }
+]

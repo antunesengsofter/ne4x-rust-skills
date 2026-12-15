@@ -1,0 +1,8 @@
+msrv = "1.100"
+cognitive-complexity-threshold = 25
+too-many-arguments-threshold = 7
+disallowed-methods = [
+    { path = "std::env::set_var", reason = "Mutating process env is UB in multi-threaded programs; inject config structs instead." },
+    { path = "std::env::remove_var", reason = "Mutating process env is UB in multi-threaded programs." },
+    { path = "std::boxed::Box::leak", reason = "Do not use Box::leak for FFI handles that will later be freed; use Box::into_non_null or Box::into_raw." },
+]

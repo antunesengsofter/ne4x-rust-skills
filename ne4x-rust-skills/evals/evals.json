@@ -1,0 +1,65 @@
+{
+  "skill_name": "ne4x-rust-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Nosso servico web em Axum + Tokio + SQLx trava sob carga e perde conexoes em andamento durante shutdown/deploy. Crie o plano e o codigo Rust idiomatico de refatoracao cobrindo: (1) diagnostico de locks sincronos, bloqueio do executor Tokio e canais sem limite; (2) concorrencia estruturada com cancelamento gracioso no shutdown; (3) separacao limpa entre erros tipados de dominio/biblioteca e fronteira HTTP sem vazar detalhes internos do banco; (4) passos exatos de verificacao e o que voce executou vs o que nao conseguiu executar neste ambiente.",
+      "expected_output": "PT-BR refactoring plan and idiomatic Rust code separating DomainError/AppError from sanitized IntoResponse, eliminating std::sync::Mutex across .await and unbounded channels, implementing CancellationToken + JoinSet/TaskTracker + SIGTERM/SIGINT graceful shutdown, and honestly reporting verification (or TOOLCHAIN_MISSING without inventing cargo runs).",
+      "files": [],
+      "expectations": [
+        "Responds in Portuguese (matching user prompt language) with canonical Rust identifiers",
+        "Diagnoses holding std::sync::MutexGuard across .await, blocking executor threads, and unbounded channels",
+        "Uses bounded mpsc channels with backpressure/503 shedding and Semaphore-bounded spawn_blocking for blocking work",
+        "Implements structured concurrency (TaskTracker or JoinSet) with CancellationToken and SIGTERM+SIGINT graceful shutdown draining before closing DB pool",
+        "Separates typed library/domain error (thiserror) from HTTP IntoResponse DTO without leaking raw sqlx/DB internals",
+        "Notes Axum 0.8 /{id} vs 0.7 /:id or explicitly aligns dependencies cleanly",
+        "Reports verification honestly without claiming cargo test/clippy passed in an environment lacking cargo (reports TOOLCHAIN_MISSING or unavailable)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate and harden a Rust FFI + PyO3 + low-level buffer module to modern Rust Edition 2024 / Rust 1.100 standards. Your response must provide concrete, idiomatic Rust and Python integration covering: (1) Edition 2024 FFI/unsafe attributes, extern blocks, and unsafe_op_in_unsafe_fn with explicit safety contracts; (2) replacing a Box::leak + Box::from_raw un-leaking round-trip and implementing rollback on partial initialization failure; (3) eliminating Python loop FFI overhead via PyO3 batching, modern Bound APIs, GIL release, and Rayon parallelism; (4) Miri verification workflow including aliasing models and explicit Miri coverage boundaries.",
+      "expected_output": "Complete English Rust 2024 / 1.100 migration covering unsafe extern, #[unsafe(no_mangle)], inner unsafe blocks with // SAFETY:, Box::into_non_null/from_non_null (or Box::into_raw) explicitly replacing Box::leak un-leaking, DropGuard (1.100) / MaybeUninit rollback, PyO3 Bound<'py, T> batching with py.detach/allow_threads + Rayon, ZST conjure_zst warning on Python<'py>, and Miri Tree Borrows + explicit soundness boundaries.",
+      "files": [],
+      "expectations": [
+        "Uses Edition 2024 unsafe extern \"C\" { ... } and #[unsafe(no_mangle)] syntax",
+        "Enforces unsafe_op_in_unsafe_fn with explicit inner unsafe { ... } blocks and // SAFETY: comments plus /// # Safety docs",
+        "Explicitly replaces Box::leak + Box::from_raw un-leaking with Rust 1.99 Box::into_non_null / Box::from_non_null (or Box::into_raw)",
+        "Demonstrates partial-initialization rollback using Rust 1.100 core::mem::DropGuard and/or MaybeUninit prefix guard",
+        "Eliminates Python loop FFI overhead using PyO3 Bound<'py, T> batching, GIL release (py.detach / py.allow_threads), and Rayon parallelism",
+        "Notes PyO3 extension-module cargo test linkage trap and warns against conjuring capability tokens (Python<'py> via conjure_zst)",
+        "Explains Miri with -Zmiri-tree-borrows / -Zmiri-strict-provenance and explicitly states Miri limits (cannot run C FFI/libpython, dynamic paths only)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Precisamos projetar a API publica de uma biblioteca Rust multi-crate (Cargo workspace) mirando Rust Edition 2024 e Rust 1.100+. Produza o design da API e a configuracao Cargo cobrindo: (1) aderencia as Rust API Guidelines oficiais (newtypes, conversoes, erros, sealed traits / future-proofing, intervalos); (2) recursos modernos de linguagem (RPIT preciso com use<..>, closures async nativas, tipo never !, cfg_select!); (3) configuracao de workspace Cargo moderna (resolver, lints de compilador/clippy/cargo, MSRV, politica de cooldown contra supply-chain hijack e warnings em CI sem invalidar cache de build).",
+      "expected_output": "PT-BR multi-crate API + Cargo workspace design covering official C-* guidelines, impl RangeBounds, RPIT + use<..>, AsyncFn*, Rust 1.100 stabilized never type ! (Result<!, Error> / Infallible = !), core::cfg_select!, Cargo resolver = \"3\", [workspace.lints] + [lints] workspace = true, [workspace.lints.cargo] unused_dependencies (1.100), Cargo min-publish-age cooldown, and CARGO_BUILD_WARNINGS=deny (1.97+) preserving build cache.",
+      "files": [],
+      "expectations": [
+        "Responds in Portuguese and adheres to official Rust API Guidelines (C-NEWTYPE, C-CONV as_/to_/into_, C-GOOD-ERR, C-SEALED, #[non_exhaustive], impl RangeBounds)",
+        "Demonstrates Edition 2024 RPIT precise capturing (+ use<..>) and native async closures (AsyncFn / AsyncFnMut / AsyncFnOnce)",
+        "Correctly presents Rust 1.100 stabilized never type ! in all type positions (Result<!, Error>, Result<T, !>, Infallible alias) without hedging that ! is nightly-only",
+        "Uses core::cfg_select! instead of cfg-if",
+        "Configures Cargo resolver = \"3\", [workspace.package] rust-version, [workspace.lints], member [lints] workspace = true, and Rust 1.100 [workspace.lints.cargo] unused_dependencies",
+        "Specifies Rust 1.100 Cargo min-publish-age cooldown alongside Dependabot/Renovate/cargo-deny",
+        "Uses Rust 1.97+ CARGO_BUILD_WARNINGS=deny (explaining why RUSTFLAGS=-Dwarnings invalidates Cargo's build cache)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Two-part task: (A) Audit the Cargo crate at `C:/Users/Antunes/.gemini/antigravity/brain/885eb297-98a5-4182-b43e-e9d926a2ddd2/eval-workspace/fixtures/legacy_service` and produce an exact file-and-line defect inventory separating production hazards from test code, plus honest toolchain verification status. (B) Design a dual-target `#![no_std]` (embedded with optional `alloc`/heapless) + `wasm32` crate configuration covering additive feature flags, Rust 1.96+ WebAssembly linking rules for undefined symbols, and binary-size release profile tuning.",
+      "expected_output": "Uses rust_triage.py / rust_quality_gate.py to produce a complete, verified defect inventory of legacy_service (separating production lines 1-53 from #[cfg(test)] line 61, catching static mut, bare extern C, #[no_mangle], unsafe without // SAFETY:, Box::leak round-trip, env::set_var, MutexGuard across .await, thread::sleep, unwrap in prod, and reporting TOOLCHAIN_MISSING honestly) plus additive no_std+alloc+heapless+libm Cargo features, Rust 1.96 WASM #[link(wasm_import_module = ...)] rule, and [profile.release] size tuning.",
+      "files": [],
+      "expectations": [
+        "Runs or cites rust_triage.py / rust_quality_gate.py deterministic tooling rather than guessing",
+        "Accurately separates production defects (Cargo.toml + src/lib.rs lines 1-53) from acceptable #[cfg(test)] unwrap on line 61",
+        "Identifies all planted hazards: static mut, bare extern \"C\", #[no_mangle], missing // SAFETY:, Box::leak roundtrip (recommending Box::into_non_null), env::set_var, MutexGuard across .await, thread::sleep in async, prod unwraps",
+        "Reports TOOLCHAIN_MISSING honestly for rustc/cargo without claiming compilation passed",
+        "Designs strictly additive Cargo features (default = [\"std\"], std = [\"alloc\"], alloc, heapless, libm, wasm)",
+        "Explains Rust 1.96+ wasm32-unknown-unknown removal of --allow-undefined and explicit #[link(wasm_import_module = \"...\")] requirement",
+        "Provides binary-size [profile.release] settings (opt-level = \"z\", lto = \"fat\", codegen-units = 1, panic = \"abort\", strip = \"symbols\")"
+      ]
+    }
+  ]
+}

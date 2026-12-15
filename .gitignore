@@ -1,0 +1,57 @@
+# Pastas locais ignoradas pelo projeto
+exemplos-codigos/
+exemplos-skills/
+
+# Overrides locais de agentes
+AGENTS.override.md
+GEMINI.local.md
+.agents/local/
+.codex/*.local.toml
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Artefatos de build, dependências e logs
+target/
+dist/
+build/
+node_modules/
+*.log
+
+# Arquivos de sistema operacional e IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Environment & Secrets (AIOX)
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Dependencies (AIOX)
+node_modules
+
+# Build & Logs (AIOX)
+logs/
+
+# IDE & OS (AIOX)
+*.swp
+
+# AIOX Local (AIOX)
+.aiox-core/local/
+.claude/settings.local.json
+.aiox/install-log.txt
+
+# Git worktrees, caches Python e workspaces locais de avaliação
+.worktrees/
+worktrees/
+__pycache__/
+*.pyc
+ne4x-rust-skills-workspace/

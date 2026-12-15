@@ -1,0 +1,15 @@
+# Configuração de projeto para o OpenAI Codex (CLI / IDE)
+# Este arquivo só é aplicado pelo Codex quando o repositório está marcado como confiável (trusted).
+# Não fixe `model` ou `model_provider` aqui para preservar a configuração global do usuário.
+
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+project_doc_fallback_filenames = ["GEMINI.md"]
+
+[sandbox_workspace_write]
+network_access = false
+
+# Exemplo opcional de servidor MCP específico do projeto:
+# [mcp_servers.exemplo]
+# command = "npx"
+# args = ["-y", "nome-do-servidor-mcp"]

@@ -75,3 +75,9 @@ As integrações abaixo são instaladas globalmente pelos próprios instaladores
 ## Pastas Ignoradas
 
 As pastas `exemplos-codigos/` e `exemplos-skills/` estão listadas no `.gitignore` e são ignoradas intencionalmente pelos agentes e pelo controle de versão.
+
+## O que é versionado
+
+O repositório publica apenas o produto e sua documentação: `ne4x-rust-skills/`, `docs/`, `.agents/`, `.codex/config.toml`, `AGENTS.md`, `GEMINI.md`, `CHANGELOG.md`, `skills-lock.json`, `.editorconfig`, `.env.example` e `.gitignore`.
+
+O scaffolding AIOX (`.aiox-core/`) e os diretórios de sincronização por IDE (`.claude/`, `.cursor/`, `.gemini/`, `.kimi/`, `.antigravity/`, `.agent/`, `.github/agents/`, `.codex/skills/`, `.codex/agents/`) são gerados localmente (`npm run sync:ide`) e ficam fora do Git. O `.env` real nunca é versionado.

@@ -55,3 +55,15 @@ worktrees/
 __pycache__/
 *.pyc
 ne4x-rust-skills-workspace/
+
+# Scaffolding AIOX e sincronizacao de IDEs (gerados localmente via npm run sync:ide)
+.aiox-core/
+.claude/
+.antigravity/
+.gemini/
+.kimi/
+.cursor/
+.agent/
+.github/agents/
+.codex/skills/
+.codex/agents/
